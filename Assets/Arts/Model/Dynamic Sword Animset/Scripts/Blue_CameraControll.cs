@@ -5,8 +5,8 @@ public class Blue_CameraControll : MonoBehaviour
 {
 
 	public GameObject new_Position;
-	private Transform from_iniPos;
-	private Transform to_iniPos;
+	private UnityEngine.Transform from_iniPos;
+	private UnityEngine.Transform to_iniPos;
 	public Vector3 offset_Vector;
 	public float smooth_speed;
 
@@ -16,7 +16,7 @@ public class Blue_CameraControll : MonoBehaviour
 		from_iniPos = new_Position.transform;
 		to_iniPos = transform;
 	}
-	
+
 	// Update is called once per frame
 	void Update()
 	{

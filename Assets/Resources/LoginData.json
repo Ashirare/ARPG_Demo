@@ -1,0 +1,21 @@
+{
+  "Scene": "GameScene1",
+  "PlayerName": "Ashirare",
+  "PlayerID": "10011",
+
+  "RoleState": {
+    "RoleName": "KatanaPlayer",
+    "Level": 10,
+    "Exp": 0,
+    "Hp": 100,
+    "Position": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "Weapon": {
+      "WeaponName": "KatanaWeapon",
+      "Level": 10
+    }
+  }
+}
