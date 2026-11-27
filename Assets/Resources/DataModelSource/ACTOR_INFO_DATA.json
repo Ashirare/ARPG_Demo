@@ -1,0 +1,108 @@
+{
+  "4353": {
+    "ActorBaseInfo": {
+      "name": "Zero",
+      "hp": 1200,
+      "attack": 100,
+      "defense": 40,
+      "damageMultiplier": 0,
+      "critChance": 0.05,
+      "critDamage": 0.5,
+
+      "resistanceFire": 0.05,
+      "resistanceIce": 0.05,
+      "resistanceLightning": 0.05,
+      "resistanceWind": 0.05,
+      "resistancePhysical": 0.05,
+
+      "resistancePenetrationFire": 0.0,
+      "resistancePenetrationIce": 0.0,
+      "resistancePenetrationLightning": 0.0,
+      "resistancePenetrationPhysical": 0.0,
+      "resistancePenetrationWind": 0.0,
+
+      "ignoreDefense": 0,
+      "damageTakenBonus": 0,
+
+      "toughness": 2
+    },
+    "Progression": {
+      "level": 10,
+      "exp": 102,
+      "phaseLevel": 3
+    },
+    "phaseData":{
+      "phase":[
+        {
+          "name": "CritChance",
+          "value": 0.1
+        },
+        {
+          "name": "Attack",
+          "value": 0.2
+        },
+        {
+          "name": "Defense",
+          "value": 0.1
+        },
+        {
+          "name": "CritDamage",
+          "value": 0.2
+        }
+      ]
+    },
+    "Equipment": {
+      "weaponId": 133
+    }
+  },
+  "2305": {
+    "ActorBaseInfo": {
+      "name": "YA",
+      "hp": 900,
+      "attack": 110,
+      "defense": 25,
+      "damageMultiplier": 1.15,
+      "critChance": 0.05,
+      "critDamageMultiplier": 0.5,
+      "resistancePenetration": 0.12,
+      "resistance": 0.05,
+      "ignoreDefense": 0.08,
+      "damageTakenBonus": 0.05,
+      "damageTakenReduction": 0,
+      "toughness": 2
+    },
+    "Progression": {
+      "level": 10,
+      "exp": 102,
+      "phase": 1
+    },
+    "Equipment": {
+      "weapon": "133"
+    }
+  },
+  "8705": {
+    "ActorBaseInfo": {
+      "name": "AshOne",
+      "hp": 1800,
+      "attack": 65,
+      "defense": 90,
+      "damageMultiplier": 0.9,
+      "critChance": 0.05,
+      "critDamageMultiplier": 0.5,
+      "resistancePenetration": 0,
+      "resistance": 0.25,
+      "ignoreDefense": 0,
+      "damageTakenBonus": 0,
+      "damageTakenReduction": 0.18,
+      "toughness": 3
+    },
+    "Progression": {
+      "level": 10,
+      "exp": 102,
+      "phase": 1
+    },
+    "Equipment": {
+      "weapon": "133"
+    }
+  }
+}

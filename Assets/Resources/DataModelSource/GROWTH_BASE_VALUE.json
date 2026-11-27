@@ -1,0 +1,16 @@
+{
+  "actorHpGrow": 0.55,
+  "actorAttackGrow": 0.35,
+  "actorDefenseGrow": 0.3,
+  "actorMaxLevel": 100,
+  "actorBaseExp": 100,
+  "actorLinearGrow": 0.25,
+  "actorQuadraticGrow": 0.015,
+  "weaponHpGrow": 0.55,
+  "weaponAttackGrow": 0.35,
+  "weapoDefenseGrow": 0.3,
+  "weaponMaxLevel": 100,
+  "weaponBaseExp": 100,
+  "weaponLinearGrow": 0.25,
+  "weaponQuadraticGrow": 0.015
+}

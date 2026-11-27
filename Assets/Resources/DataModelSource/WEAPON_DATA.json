@@ -1,0 +1,11 @@
+{
+  "133": {
+    "name": "Katana",
+    "attack": 100,
+    "Progression":{
+      "level": 10,
+      "exp": 102,
+      "phaseLevel": 3
+    }
+  }
+}

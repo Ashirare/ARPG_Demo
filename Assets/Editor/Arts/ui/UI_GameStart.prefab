@@ -173,7 +173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acc0436e614478e4a86a5c5ac4d3b7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiLayer: 1
+  uiName: UI_GameStart
+  uiLayer: 2
   uiTransform: {fileID: 0}
 --- !u!1 &3718876355314484801
 GameObject:
