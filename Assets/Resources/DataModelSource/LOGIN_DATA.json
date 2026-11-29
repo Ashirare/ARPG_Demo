@@ -2,8 +2,10 @@
   "scene": "GameScene1",
   "playerName": "Ashirare",
   "playerId": "10011",
-  "controll":4353,
-  "part":[
-    4353
-  ]
+  "controll": 10001,  
+  "PosX": 7,
+  "PosY": -1,
+  "PosZ": 20,
+  "RotationY": 122,
+  "part": [10001]
 }

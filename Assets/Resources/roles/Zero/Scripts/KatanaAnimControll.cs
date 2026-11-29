@@ -74,4 +74,9 @@ public class KatanaAnimControll : AnimtorControllBase
         animator.SetInteger(StringHashPool.SkillIdCountId, skillId);
         animator.SetTrigger(StringHashPool.SkillId);
     }
+
+    public void UltimateSkill()
+    {
+        animator.SetTrigger(StringHashPool.UltimateSkillId);
+    }
 }

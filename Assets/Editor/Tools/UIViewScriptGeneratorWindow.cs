@@ -12,11 +12,19 @@ using UnityEngine.SceneManagement;
 
 public class UIViewScriptGeneratorWindow : EditorWindow
 {
+    private const string ScriptDirectoryPreferenceKey = "UIViewScriptGenerator.ScriptDirectory";
+
     private string scriptDirectory = "Assets/script";
     private string nodeNamePattern = "^_.*$";
     private string componentPriority = "Button>Toggle>Slider>Dropdown>InputField>Image>RawImage>Mask>Text>RectTransform>Transform";
     private GameObject target;
     private string validationMessage;
+
+    private void OnEnable()
+    {
+        string preferenceKey = $"{ScriptDirectoryPreferenceKey}.{Application.dataPath}";
+        scriptDirectory = EditorPrefs.GetString(preferenceKey, scriptDirectory);
+    }
 
     [MenuItem("Tools/UI/Generate UIBase Script")]
     private static void Open()
@@ -127,6 +135,7 @@ public class UIViewScriptGeneratorWindow : EditorWindow
             string source = BuildSource(className, fields);
             Directory.CreateDirectory(normalizedDirectory);
             File.WriteAllText(scriptPath, source, new UTF8Encoding(false));
+            EditorPrefs.SetString($"{ScriptDirectoryPreferenceKey}.{Application.dataPath}", normalizedDirectory);
 
             string targetId = isPrefabAsset
                 ? assetPath
@@ -179,22 +188,17 @@ public class UIViewScriptGeneratorWindow : EditorWindow
                 string fieldName = MakeIdentifier(child.name.StartsWith("_") ? child.name : "_" + child.name);
                 if (string.IsNullOrEmpty(fieldName))
                     fieldName = "_node";
-                string uniqueFieldName = fieldName;
-                int suffix = 2;
-                while (!usedNames.Add(uniqueFieldName))
-                    uniqueFieldName = fieldName + suffix++;
-
-                string propertyName = uniqueFieldName.TrimStart('_');
+                fieldName = fieldName.TrimStart('_');
+                string propertyName = fieldName;
                 if (string.IsNullOrEmpty(propertyName))
                     propertyName = "Node";
                 propertyName = char.ToUpperInvariant(propertyName[0]) + propertyName.Substring(1);
-                string uniqueProperty = propertyName;
-                suffix = 2;
-                while (result.Any(item => item.PropertyName == uniqueProperty))
-                    uniqueProperty = propertyName + suffix++;
+                string uniqueFieldName = propertyName;
+                int suffix = 2;
+                while (!usedNames.Add(uniqueFieldName))
+                    uniqueFieldName = propertyName + suffix++;
 
-                result.Add(new NodeField(child.name, GetRelativePath(root, child), uniqueFieldName,
-                    uniqueProperty, fieldType));
+                result.Add(new NodeField(child.name, GetRelativePath(root, child), uniqueFieldName, fieldType));
             }
 
             AddChildren(root, child, regex, priorities, result, usedNames);
@@ -214,10 +218,7 @@ public class UIViewScriptGeneratorWindow : EditorWindow
         source.AppendLine($"public class {className} : UIBase");
         source.AppendLine("{");
         foreach (NodeField field in fields)
-        {
-            source.AppendLine($"    private {GetTypeName(field.Type)} {field.FieldName};");
-            source.AppendLine($"    public {GetTypeName(field.Type)} {field.PropertyName} => {field.FieldName};");
-        }
+            source.AppendLine($"    public {GetTypeName(field.Type)} {field.FieldName};");
 
         if (fields.Count > 0)
             source.AppendLine();
@@ -288,15 +289,13 @@ public class UIViewScriptGeneratorWindow : EditorWindow
         public readonly string NodeName;
         public readonly string RelativePath;
         public readonly string FieldName;
-        public readonly string PropertyName;
         public readonly Type Type;
 
-        public NodeField(string nodeName, string relativePath, string fieldName, string propertyName, Type type)
+        public NodeField(string nodeName, string relativePath, string fieldName, Type type)
         {
             NodeName = nodeName;
             RelativePath = relativePath;
             FieldName = fieldName;
-            PropertyName = propertyName;
             Type = type;
         }
     }

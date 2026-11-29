@@ -1,14 +1,15 @@
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum ZeroActionId : uint
 {
     GroundNormalAttack_01 = 6913,	// 
     GroundNormalAttack_02 = 6914,	// 
-    GroundNormalAttack_03_01 = 6659,	// 
-    GroundNormalAttack_03_02 = 6660,	// 
-    GroundNormalAttack_04 = 6661,	// 
+    GroundNormalAttack_03 = 6659,	// 
+    GroundNormalAttack_04_01 = 6660,	// 
+    GroundNormalAttack_04_02 = 6661,	// 
     GroundNormalAttack_05 = 6918,   // 
 
     AirNormalAttack_01 = 4865,	// 
@@ -35,6 +36,7 @@ public enum KatanaRes
     GroundToInAirAttack,
     DashAttack
 }
+
 public class KatanaInfo : ActorInfoBase
 {
     public Transform leftFoot;
@@ -44,13 +46,21 @@ public class KatanaInfo : ActorInfoBase
 
 
 
-    public override void AddTarget(uint actEnum, ActorInfoBase target)
+    public override void AddTarget(uint actEnum, ActorInfoBase target, bool checkRepeat = true)
     {
-        if (this.CheckTargetAttackAble(actEnum, target))
+        if (!checkRepeat)
+        {
+            HitMgr.Instance.ActorAttack(actEnum, this, target);
+        }
+        else if (this.CheckTargetAttackAble(actEnum, target))
         {
             this.actAndTargets[actEnum].Add(target);
             HitMgr.Instance.ActorAttack(actEnum, this, target);
         }
+    }
+    public override void AddTarget(uint actEnum, HashSet<ActorInfoBase> target, bool checkRepeat = true)
+    {
+
     }
 
     public override void OnInit()
@@ -106,39 +116,6 @@ public class KatanaInfo : ActorInfoBase
 
     }
 
-    private void NormalAttack(uint actEnum, DamageInfo damageInfo, ActorInfoBase target)
-    {
-
-    }
-
-    public float GetDamageMultiplier(uint actEnum)
-    {
-        return 1f;
-    }
-
-    public override DamageInfo GetDamage(uint actEnum)
-    {
-        DamageInfo damageBase = new DamageInfo();
-
-        // damageBase.source = this;
-        // damageBase.damageMultiplier = this.actorInfoModel.damageMultiplier;
-        // damageBase.critChance = this.actorInfoModel.critChance;
-        // damageBase.critDamageMultiplier = this.actorInfoModel.critDamageMultiplier;
-        // damageBase.resistancePenetration = this.actorInfoModel.resistance;
-        // damageBase.ignoreDefense = this.actorInfoModel.ignoreDefense;
-
-        // switch (actEnum)
-        // {
-        //     case (int)KatanaAct.GroundAttack1:
-        //     case (int)KatanaAct.GroundAttack2:
-        //     case (int)KatanaAct.GroundAttack3:
-        //     case (int)KatanaAct.GroundAttack4:
-        //     case (int)KatanaAct.GroundAttack5:
-        //         damageBase.baseDamage = (int)(this.actorInfoModel.attack * this.GetDamageMultiplier(actEnum));
-        //         break;
-        // }
-        return damageBase;
-    }
 
     public override HitForceInfo GetHitForce(uint actEnum, ActorInfoBase target)
     {
@@ -147,9 +124,9 @@ public class KatanaInfo : ActorInfoBase
         {
             case (uint)ZeroActionId.GroundNormalAttack_01:
             case (uint)ZeroActionId.GroundNormalAttack_02:
-            case (uint)ZeroActionId.GroundNormalAttack_03_01:
-            case (uint)ZeroActionId.GroundNormalAttack_03_02:
-            case (uint)ZeroActionId.GroundNormalAttack_04:
+            case (uint)ZeroActionId.GroundNormalAttack_03:
+            case (uint)ZeroActionId.GroundNormalAttack_04_01:
+            case (uint)ZeroActionId.GroundNormalAttack_04_02:
             case (uint)ZeroActionId.GroundNormalAttack_05:
                 hitForceBase.impactLevel = 1;
                 hitForceBase.force = this.transform.forward * 0.5f;
@@ -178,8 +155,7 @@ public class KatanaInfo : ActorInfoBase
                 break;
             case (uint)ZeroActionId.AirHeavyAttack_02:
                 hitForceBase.impactLevel = 2;
-                Vector3 direction = (target.transform.position - this.transform.position).normalized * 8f;
-                hitForceBase.force = direction;
+                hitForceBase.force = (target.transform.position - this.transform.position).normalized * 8f;
                 hitForceBase.force.y = 0f;
                 hitForceBase.duration = 0.1f;
                 break;
@@ -195,6 +171,19 @@ public class KatanaInfo : ActorInfoBase
                 hitForceBase.force.y = 0f;
                 hitForceBase.duration = 0.3f;
                 break;
+            case (uint)ZeroActionId.UltimateSkill_01:
+                hitForceBase.impactLevel = 1;
+                hitForceBase.force = (this.transform.position - target.transform.position).normalized * 6f;
+                hitForceBase.force.y = 4f;
+                hitForceBase.duration = 0.3f;
+                break;
+            case (uint)ZeroActionId.UltimateSkill_02:
+                hitForceBase.impactLevel = 2;
+                hitForceBase.force = (target.transform.position - this.transform.position).normalized * 15f;
+                hitForceBase.force.y = 0;
+                hitForceBase.duration = 0.2f;
+                break;
+
         }
         return hitForceBase;
     }
@@ -211,7 +200,7 @@ public class KatanaInfo : ActorInfoBase
 
         switch (actEnum)
         {
-            case (uint)ZeroActionId.GroundNormalAttack_03_01:
+            case (uint)ZeroActionId.GroundNormalAttack_03:
                 SphereCollider ga31HitBox = HitBoxMgr.Instance.GetSphereCollider(1f, rightFoot.position);
                 HitBoxMgr.Instance.LinearCastAttack(
                     ga31HitBox.gameObject,
@@ -221,7 +210,7 @@ public class KatanaInfo : ActorInfoBase
                     1f
                 ).StartAttack();
                 break;
-            case (uint)ZeroActionId.GroundNormalAttack_03_02:
+            case (uint)ZeroActionId.GroundNormalAttack_04_01:
                 SphereCollider ga32HitBox = HitBoxMgr.Instance.GetSphereCollider(1f, leftFoot.position);
                 HitBoxMgr.Instance.LinearCastAttack(
                     ga32HitBox.gameObject,
@@ -231,7 +220,7 @@ public class KatanaInfo : ActorInfoBase
                     1f
                 ).StartAttack();
                 break;
-            case (uint)ZeroActionId.GroundNormalAttack_04:
+            case (uint)ZeroActionId.GroundNormalAttack_04_02:
                 SphereCollider ga4HitBox = HitBoxMgr.Instance.GetSphereCollider(1f, rightFoot.position);
                 HitBoxMgr.Instance.LinearCastAttack(
                     ga4HitBox.gameObject,
@@ -324,19 +313,119 @@ public class KatanaInfo : ActorInfoBase
                     2f
                 ).StartAttack();
                 break;
+            case (uint)ZeroActionId.UltimateSkill_01:
+                HitBoxMgr.Instance.SphereCheck(
+                this,
+                    actEnum,
+                    this.transform.position,
+                    4f,
+                    false);
+                break;
+            case (uint)ZeroActionId.UltimateSkill_02:
+                HitBoxMgr.Instance.SphereCheck(
+                    this,
+                     actEnum,
+                     this.transform.position,
+                      5f);
+                break;
         }
 
     }
 
-    public override void EndAct(uint actEnum)
+    protected override void CalculateDamageMultiplier()
     {
+        ActorSpecialDataProxy asp = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_SPECIAL_DATA) as ActorSpecialDataProxy;
+        ActorSnapshotProxy actorSnapshotProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_SNAPSHOT_DATA) as ActorSnapshotProxy;
+        ActorInstanceProgressProxy aipp = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_INSTANCE_PROGRESS_DATA) as ActorInstanceProgressProxy;
+        ActorInstanceProgressModel aipm = aipp.GetActorInstanceProgress(this.actorInstanceId);
 
-        if (IDCheck.Is_WeaponUse((uint)actEnum))
+        foreach (ZeroActionId actionId in Enum.GetValues(typeof(ZeroActionId)))
         {
-            this.weapon.ExitAttack(actEnum);
+            uint actEnum = (uint)actionId;
+            string actKey = GetActKey(actEnum);
+            if (string.IsNullOrEmpty(actKey))
+            {
+                continue;
+            }
+
+            int skillLevel;
+            switch (actionId)
+            {
+                case ZeroActionId.CombatSkill_01:
+                case ZeroActionId.CombatSkill_02:
+                case ZeroActionId.CombatSkill_03:
+                    skillLevel = aipm.SkillLevel;
+                    break;
+                case ZeroActionId.UltimateSkill_01:
+                case ZeroActionId.UltimateSkill_02:
+                    skillLevel = aipm.UltimateSkillLevel;
+                    break;
+                case ZeroActionId.GroundHeavyAttack:
+                case ZeroActionId.AirHeavyAttack_01:
+                case ZeroActionId.AirHeavyAttack_02:
+                case ZeroActionId.DashHeavyAttack:
+                    skillLevel = aipm.HeavyAttackLevel;
+                    break;
+                default:
+                    skillLevel = aipm.NormalAttackLevel;
+                    break;
+            }
+
+            float rate = asp.GetFloat(this.actorId, actKey)
+                         + skillLevel * asp.GetFloat(this.actorId, actKey + "Grow");
+            actorSnapshotProxy.SetActorActRate(this.actorInstanceId, actEnum, rate);
         }
 
-        base.EndAct(actEnum);
     }
+    
 
+    private string GetActKey(uint actEnum)
+    {
+        switch (actEnum)
+        {
+            case (uint)ZeroActionId.GroundNormalAttack_01:
+                return "GroundAttack1Rate";
+            case (uint)ZeroActionId.GroundNormalAttack_02:
+                return "GroundAttack2Rate";
+            case (uint)ZeroActionId.GroundNormalAttack_03:
+                return "GroundAttack3Rate";
+            case (uint)ZeroActionId.GroundNormalAttack_04_01:
+                return "GroundAttack4_1Rate";
+            case (uint)ZeroActionId.GroundNormalAttack_04_02:
+                return "GroundAttack4_2Rate";
+            case (uint)ZeroActionId.GroundNormalAttack_05:
+                return "GroundAttack5Rate";
+            case (uint)ZeroActionId.AirNormalAttack_01:
+                return "AirAtack1Rate";
+            case (uint)ZeroActionId.AirNormalAttack_02:
+                return "AirAtack2Rate";
+            case (uint)ZeroActionId.AirNormalAttack_03:
+                return "AirAtack3Rate";
+            case (uint)ZeroActionId.AirNormalAttack_04:
+                return "AirAtack4Rate";
+            case (uint)ZeroActionId.GroundHeavyAttack:
+                return "GroundHeavyAttackRate";
+            case (uint)ZeroActionId.AirHeavyAttack_01:
+                return "AirHeavyAttack1Rate";
+            case (uint)ZeroActionId.AirHeavyAttack_02:
+                return "AirHeavyAttack2Rate";
+            case (uint)ZeroActionId.DashAttack:
+                return "DashAttackRate";
+            case (uint)ZeroActionId.DashHeavyAttack:
+                return "DashHeavyAttackRate";
+            case (uint)ZeroActionId.CombatSkill_01:
+                return "SKill1_1Rate";
+            case (uint)ZeroActionId.CombatSkill_02:
+                return "SKill1_2Rate";
+            case (uint)ZeroActionId.CombatSkill_03:
+                return "SKill1_3Rate";
+            case (uint)ZeroActionId.UltimateSkill_01:
+                return "UltimateSkill1_1Rate";
+            case (uint)ZeroActionId.UltimateSkill_02:
+                return "UltimateSkill1_2Rate";
+        }
+
+   
+        return "";
+    }
 }

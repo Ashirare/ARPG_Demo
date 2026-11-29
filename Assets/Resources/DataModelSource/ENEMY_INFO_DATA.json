@@ -1,0 +1,47 @@
+{
+  "8406017": {
+    "name": "Burrow",
+    "hp": "500",
+    "attack": "85",
+    "defense": "40",
+    "damageMultiplier": "1",
+    "critChance": "0.05",
+    "critDamageMultiplier": "0.5",
+    "resistancePenetration": "0.05",
+    "resistance": "0.1",
+    "ignoreDefense": "0",
+    "damageTakenBonus": "0",
+    "damageTakenReduction": "0.08",
+    "toughness": "2"
+  },
+  "17064962": {
+    "name": "SkeletonGiant",
+    "hp": "900",
+    "attack": "110",
+    "defense": "25",
+    "damageMultiplier": "1.15",
+    "critChance": "0.05",
+    "critDamageMultiplier": "0.5",
+    "resistancePenetration": "0.12",
+    "resistance": "0.05",
+    "ignoreDefense": "0.08",
+    "damageTakenBonus": "0.05",
+    "damageTakenReduction": "0",
+    "toughness": "2"
+  },
+  "25723907": {
+    "name": "SkeletonGiantMage",
+    "hp": "1200",
+    "attack": "130",
+    "defense": "30",
+    "damageMultiplier": "1.2",
+    "critChance": "0.05",
+    "critDamageMultiplier": "0.5",
+    "resistancePenetration": "0.12",
+    "resistance": "0.05",
+    "ignoreDefense": "0.08",
+    "damageTakenBonus": "0.05",
+    "damageTakenReduction": "0",
+    "toughness": "2"
+  }
+}

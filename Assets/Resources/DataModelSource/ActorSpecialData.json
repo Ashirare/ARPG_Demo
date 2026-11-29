@@ -1,0 +1,204 @@
+{
+  "1001": [
+    {
+      "Name": "GroundAttack1Rate",
+      "Value": "0.4"
+    },
+    {
+      "Name": "GroundAttack1RateGrow",
+      "Value": "0.05"
+    },
+    {
+      "Name": "GroundAttack2Rate",
+      "Value": "0.4"
+    },
+    {
+      "Name": "GroundAttack2RateGrow",
+      "Value": "0.05"
+    },
+    {
+      "Name": "GroundAttack3Rate",
+      "Value": "0.5"
+    },
+    {
+      "Name": "GroundAttack3RateGrow",
+      "Value": "0.1"
+    },
+    {
+      "Name": "GroundAttack4_1Rate",
+      "Value": "0.2"
+    },
+    {
+      "Name": "GroundAttack4_1RateGrow",
+      "Value": "0.03"
+    },
+    {
+      "Name": "GroundAttack4_2Rate",
+      "Value": "0.5"
+    },
+    {
+      "Name": "GroundAttack4_2RateGrow",
+      "Value": "0.06"
+    },
+    {
+      "Name": "GroundAttack5Rate",
+      "Value": "0.6"
+    },
+    {
+      "Name": "GroundAttack5RateGrow",
+      "Value": "0.08"
+    },
+    {
+      "Name": "AirAtack1Rate",
+      "Value": "0.4"
+    },
+    {
+      "Name": "AirAtack1RateGrow",
+      "Value": "0.05"
+    },
+    {
+      "Name": "AirAtack2Rate",
+      "Value": "0.4"
+    },
+    {
+      "Name": "AirAtack2RateGrow",
+      "Value": "0.05"
+    },
+    {
+      "Name": "AirAtack3Rate",
+      "Value": "0.4"
+    },
+    {
+      "Name": "AirAtack3RateGrow",
+      "Value": "0.05"
+    },
+    {
+      "Name": "AirAtack4Rate",
+      "Value": "0.6"
+    },
+    {
+      "Name": "AirAtack4RateGrow",
+      "Value": "0.08"
+    },
+    {
+      "Name": "GroundHeavyAttackRate",
+      "Value": "0.8"
+    },
+    {
+      "Name": "GroundHeavyAttackRateGrow",
+      "Value": "0.1"
+    },
+    {
+      "Name": "AirHeavyAttack1Rate",
+      "Value": "0"
+    },
+    {
+      "Name": "AirHeavyAttack1RateGrow",
+      "Value": "0"
+    },
+    {
+      "Name": "AirHeavyAttack2Rate",
+      "Value": "1"
+    },
+    {
+      "Name": "AirHeavyAttack2RateGrow",
+      "Value": "0.12"
+    },
+    {
+      "Name": "DashAttackRate",
+      "Value": "0.7"
+    },
+    {
+      "Name": "DashAttackRateGrow",
+      "Value": "0.09"
+    },
+    {
+      "Name": "DashHeavyAttackRate",
+      "Value": "1"
+    },
+    {
+      "Name": "DashHeavyAttackRateGrow",
+      "Value": "0.12"
+    },
+    {
+      "Name": "SKill1_1Rate",
+      "Value": "1"
+    },
+    {
+      "Name": "SKill1_1RateGrow",
+      "Value": "0.12"
+    },
+    {
+      "Name": "SKill1_2Rate",
+      "Value": "1.2"
+    },
+    {
+      "Name": "SKill1_2RateGrow",
+      "Value": "0.15"
+    },
+    {
+      "Name": "SKill1_3Rate",
+      "Value": "1.5"
+    },
+    {
+      "Name": "SKill1_3RateGrow",
+      "Value": "0.18"
+    },
+    {
+      "Name": "UltimateSkill1_1Rate",
+      "Value": "1.1"
+    },
+    {
+      "Name": "UltimateSkill1_1RateGrow",
+      "Value": "0.14"
+    },
+    {
+      "Name": "UltimateSkill1_2Rate",
+      "Value": "2"
+    },
+    {
+      "Name": "UltimateSkill1_2RateGrow",
+      "Value": "0.25"
+    },
+    {
+      "Name": "ActorPhaseLevelName1",
+      "Value": "CritChance"
+    },
+    {
+      "Name": "ActorPhaseLevelName2",
+      "Value": "Attack"
+    },
+    {
+      "Name": "ActorPhaseLevelName3",
+      "Value": "Defense"
+    },
+    {
+      "Name": "ActorPhaseLevelName4",
+      "Value": "CritDamage"
+    },
+    {
+      "Name": "ActorPhaseLevelName5",
+      "Value": "CritChance"
+    },
+    {
+      "Name": "ActorPhaseLevelValue1",
+      "Value": "0.1"
+    },
+    {
+      "Name": "ActorPhaseLevelValue2",
+      "Value": "0.2"
+    },
+    {
+      "Name": "ActorPhaseLevelValue3",
+      "Value": "0.1"
+    },
+    {
+      "Name": "ActorPhaseLevelValue4",
+      "Value": "0.2"
+    },
+    {
+      "Name": "ActorPhaseLevelValue5",
+      "Value": "0.1"
+    }
+  ]
+}

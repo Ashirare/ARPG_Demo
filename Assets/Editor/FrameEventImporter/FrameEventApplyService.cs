@@ -121,7 +121,7 @@ namespace FrameEventTools
             List<AnimationEvent> events = BuildEvents(table, animationName, clip, rows, report);
             AnimationUtility.SetAnimationEvents(clip, events.ToArray());
             EditorUtility.SetDirty(clip);
-            AddMessage(report, "[完成] " + assetPath + "：已清除原事件，新增 " + events.Count + " 个事件。", false);
+            AddMessage(report, "[完成] " + assetPath + "：已清除原事件，新增 " + events.Count + " 个事件。" + FormatClipDetails(clip, events), false);
             return events.Count;
         }
 
@@ -147,6 +147,7 @@ namespace FrameEventTools
             }
 
             int totalAdded = 0;
+            List<string> clipDetails = new List<string>();
             for (int i = 0; i < clipSettings.Length; i++)
             {
                 ModelImporterClipAnimation setting = clipSettings[i];
@@ -158,6 +159,7 @@ namespace FrameEventTools
                 if (clip == null)
                 {
                     AddMessage(report, "[错误] " + assetPath + "：无法读取片段“" + setting.name + "”的帧率与总帧数，已清除该片段原事件。", true);
+                    clipDetails.Add(setting.name + "（帧率/时长不可读）");
                     continue;
                 }
 
@@ -167,12 +169,27 @@ namespace FrameEventTools
                 List<AnimationEvent> clipEvents = BuildEvents(table, animationName + "/" + setting.name, clip, rows, report, settingFrameCount);
                 setting.events = clipEvents.ToArray();
                 totalAdded += clipEvents.Count;
+                clipDetails.Add(setting.name + "（源帧范围 " + setting.firstFrame.ToString("0.###", CultureInfo.InvariantCulture)
+                    + "-" + setting.lastFrame.ToString("0.###", CultureInfo.InvariantCulture) + "；"
+                    + FormatClipDetails(clip, clipEvents) + "）");
             }
 
             importer.clipAnimations = clipSettings;
             importer.SaveAndReimport();
-            AddMessage(report, "[完成] " + assetPath + "：已清除原事件，处理 " + clipSettings.Length + " 个动画片段，新增 " + totalAdded + " 个事件。", false);
+            AddMessage(report, "[完成] " + assetPath + "：已清除原事件，处理 " + clipSettings.Length + " 个动画片段，新增 " + totalAdded + " 个事件。片段信息：" + string.Join("；", clipDetails.ToArray()), false);
             return totalAdded;
+        }
+
+        private static string FormatClipDetails(AnimationClip clip, List<AnimationEvent> events)
+        {
+            float frameRate = clip.frameRate;
+            int totalFrames = frameRate > 0f ? Mathf.RoundToInt(clip.length * frameRate) : 0;
+            string eventTimes = events.Count == 0
+                ? "无有效事件时间"
+                : string.Join(", ", events.Select(item => item.functionName + "@" + item.time.ToString("0.####", CultureInfo.InvariantCulture) + "s").ToArray());
+            return "帧率 " + frameRate.ToString("0.###", CultureInfo.InvariantCulture) + " fps，时长 "
+                + clip.length.ToString("0.####", CultureInfo.InvariantCulture) + " s，按 AnimationClip 帧率计算总帧数 "
+                + totalFrames + "，事件时间 " + eventTimes;
         }
 
         private static List<AnimationEvent> BuildEvents(FrameEventTable table, string animationName, AnimationClip clip, List<FrameEventRow> rows, FrameEventApplyReport report, int frameCountOverride = 0)

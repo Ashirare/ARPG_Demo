@@ -39,6 +39,9 @@ namespace FrameEventTools
 
     public sealed class FrameEventImporterWindow : EditorWindow
     {
+        private const string LastWorkbookDirectoryKey = "FrameEventTools.LastWorkbookDirectory";
+        private const string LastAnimationRootKey = "FrameEventTools.LastAnimationRoot";
+
         [SerializeField] private List<FrameEventTable> tables = new List<FrameEventTable>();
         [SerializeField] private Vector2 tableScroll;
         [SerializeField] private Vector2 resultScroll;
@@ -147,9 +150,10 @@ namespace FrameEventTools
         private void AddSingleWorkbook()
         {
             importMessages.Clear();
-            string path = EditorUtility.OpenFilePanel("选择帧事件 Excel", string.Empty, "xlsx");
+            string path = EditorUtility.OpenFilePanel("选择帧事件 Excel", GetRememberedWorkbookDirectory(), "xlsx");
             if (!string.IsNullOrEmpty(path))
             {
+                EditorPrefs.SetString(LastWorkbookDirectoryKey, Path.GetDirectoryName(Path.GetFullPath(path)));
                 bool imported = ImportWorkbook(path);
                 if (imported)
                     resultSummary = "已导入 1 张表格。";
@@ -161,9 +165,11 @@ namespace FrameEventTools
         private void AddWorkbookFolder()
         {
             importMessages.Clear();
-            string folder = EditorUtility.OpenFolderPanel("选择包含 Excel 的文件夹", string.Empty, string.Empty);
+            string folder = EditorUtility.OpenFolderPanel("选择包含 Excel 的文件夹", GetRememberedWorkbookDirectory(), string.Empty);
             if (string.IsNullOrEmpty(folder))
                 return;
+
+            EditorPrefs.SetString(LastWorkbookDirectoryKey, Path.GetFullPath(folder));
 
             string[] files;
             try
@@ -211,7 +217,7 @@ namespace FrameEventTools
                 {
                     SourcePath = fullPath,
                     DisplayName = Path.GetFileName(fullPath),
-                    RootFolder = "Assets",
+                    RootFolder = GetRememberedAnimationRootRelative(),
                     Rows = rows,
                     ImportWarnings = warnings
                 });
@@ -229,9 +235,15 @@ namespace FrameEventTools
 
         private void SelectRootFolder(FrameEventTable table)
         {
-            string initialPath = Application.dataPath;
-            if (!string.IsNullOrEmpty(table.RootFolder))
-                initialPath = Path.GetFullPath(Path.Combine(Directory.GetParent(Application.dataPath).FullName, table.RootFolder));
+            string initialPath = GetRememberedAnimationRootAbsolute();
+            if (string.IsNullOrEmpty(initialPath) && !string.IsNullOrEmpty(table.RootFolder))
+            {
+                string tablePath = Path.GetFullPath(Path.Combine(Directory.GetParent(Application.dataPath).FullName, table.RootFolder));
+                if (Directory.Exists(tablePath))
+                    initialPath = tablePath;
+            }
+            if (string.IsNullOrEmpty(initialPath))
+                initialPath = Application.dataPath;
 
             string selected = EditorUtility.OpenFolderPanel("选择项目内的动画搜索起点", initialPath, string.Empty);
             if (string.IsNullOrEmpty(selected))
@@ -250,6 +262,39 @@ namespace FrameEventTools
 
             string relative = isAssetsRoot ? "Assets" : "Assets/" + fullSelected.Substring(assetsRoot.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Replace('\\', '/');
             table.RootFolder = relative;
+            EditorPrefs.SetString(LastAnimationRootKey, fullSelected);
+        }
+
+        private static string GetRememberedWorkbookDirectory()
+        {
+            string remembered = EditorPrefs.GetString(LastWorkbookDirectoryKey, string.Empty);
+            return Directory.Exists(remembered) ? remembered : string.Empty;
+        }
+
+        private static string GetRememberedAnimationRootAbsolute()
+        {
+            string remembered = EditorPrefs.GetString(LastAnimationRootKey, string.Empty);
+            if (!Directory.Exists(remembered))
+                return string.Empty;
+
+            string assetsRoot = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string fullRemembered = Path.GetFullPath(remembered).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            bool isAssetsRoot = string.Equals(fullRemembered, assetsRoot, StringComparison.OrdinalIgnoreCase);
+            bool isInsideAssets = fullRemembered.StartsWith(assetsRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                || fullRemembered.StartsWith(assetsRoot + Path.AltDirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+            return isAssetsRoot || isInsideAssets ? fullRemembered : string.Empty;
+        }
+
+        private static string GetRememberedAnimationRootRelative()
+        {
+            string remembered = GetRememberedAnimationRootAbsolute();
+            if (string.IsNullOrEmpty(remembered))
+                return "Assets";
+
+            string assetsRoot = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (string.Equals(remembered, assetsRoot, StringComparison.OrdinalIgnoreCase))
+                return "Assets";
+            return "Assets/" + remembered.Substring(assetsRoot.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Replace('\\', '/');
         }
 
         private void ApplyTables()

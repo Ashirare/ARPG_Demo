@@ -1,0 +1,17 @@
+[
+  {
+    "Scene": "GameScene1",
+    "Model": "Peace",
+    "PointConfig": "GameScenePeace1"
+  },
+  {
+    "Scene": "GameScene1",
+    "Model": "Hard",
+    "PointConfig": "GameScenePeace2"
+  },
+  {
+    "Scene": "GameScene2",
+    "Model": "Peace",
+    "PointConfig": "GameScenePeace3"
+  }
+]

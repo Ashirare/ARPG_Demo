@@ -89,10 +89,13 @@ public class KatanaController : PlayerControllBase
     {
         uint actEnum = (uint)actiEnum;
         //RotateToAttackTarget();
-        if (!IDCheck.Is_DashAttack(actEnum))
+        if (!IDCheck.Is_DashAttack(actEnum) && !IDCheck.Is_UltimateSkillAttack(actEnum))
         {
             RotateToAttackTarget();
-            this.transform.LookAt(targetEnemy.transform);
+            if (targetEnemy != null)
+            {
+                this.transform.LookAt(targetEnemy.transform);
+            }
         }
 
         if (!IDCheck.Is_GroundAttack(actEnum) && IDCheck.Is_NormalAttack(actEnum))
@@ -289,7 +292,7 @@ public class KatanaController : PlayerControllBase
 
     public override void UltimateSkillAttack()
     {
-
+        animControll.UltimateSkill();
     }
 
     public void Idle()

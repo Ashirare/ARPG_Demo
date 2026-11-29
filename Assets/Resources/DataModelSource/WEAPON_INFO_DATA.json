@@ -1,0 +1,11 @@
+{
+  "2001": {
+    "ResConfig":{
+      "prefabPath":"weapons/Katana/prefabs/Katana"
+    },
+    "WeaponBaseInfo": { 
+      "name": "Katana",
+       "attack": 100 
+    }
+  }
+}

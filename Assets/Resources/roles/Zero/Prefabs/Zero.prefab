@@ -1324,7 +1324,6 @@ MonoBehaviour:
   ignoreMoveInput: 0
   ignoreGravity: 0
   onGround: 1
-  onAttack: 0
   onControll: 0
   katanaInfo: {fileID: 8217889311680105857}
   attackAdsorptionRadius: 2
