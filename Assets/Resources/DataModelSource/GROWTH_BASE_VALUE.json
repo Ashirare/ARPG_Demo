@@ -12,5 +12,8 @@
   "weaponMaxLevel": 100,
   "weaponBaseExp": 100,
   "weaponLinearGrow": 0.25,
-  "weaponQuadraticGrow": 0.015
+  "weaponQuadraticGrow": 0.015,
+  "enemyHpGrow": 0.55,
+  "enemyAttackGrow": 0.35,
+  "enemyDefenseGrow": 0.3
 }

@@ -1,17 +1,23 @@
 [
   {
     "Scene": "GameScene1",
-    "Model": "Peace",
-    "PointConfig": "GameScenePeace1"
+    "Model": 1,
+    "EnemyConfig": "GameScenePeace1",
+    "NPCConfig": "",
+    "SceneObjectConfig": ""
   },
   {
     "Scene": "GameScene1",
-    "Model": "Hard",
-    "PointConfig": "GameScenePeace2"
+    "Model": 2,
+    "EnemyConfig": "GameScene1",
+    "NPCConfig": "",
+    "SceneObjectConfig": ""
   },
   {
     "Scene": "GameScene2",
-    "Model": "Peace",
-    "PointConfig": "GameScenePeace3"
+    "Model": 1,
+    "EnemyConfig": "GameScene1",
+    "NPCConfig": "",
+    "SceneObjectConfig": ""
   }
 ]

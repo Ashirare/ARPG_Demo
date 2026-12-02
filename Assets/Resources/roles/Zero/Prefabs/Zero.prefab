@@ -1268,9 +1268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc26bddc38636c43b06801606f61be7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actorId: 4353
-  weapon: {fileID: 0}
-  statePos: {fileID: 6327350328768310819}
+  actorInstanceId: 0
+  headPos: {fileID: 6327350328768310819}
   onTakeDamage:
     m_PersistentCalls:
       m_Calls: []
@@ -1286,6 +1285,7 @@ MonoBehaviour:
   onTakeHitForce:
     m_PersistentCalls:
       m_Calls: []
+  weapon: {fileID: 0}
   leftFoot: {fileID: 2901391919340514487}
   rightFoot: {fileID: 2241618428642900907}
   weponSocketHand: {fileID: 3662133969930607888}

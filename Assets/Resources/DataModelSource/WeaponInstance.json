@@ -1,6 +1,9 @@
 {
   "20001": {
-    "WeaponId": 2001    
+    "WeaponId": 2001,
+    "level": 10,
+    "exp": 102,
+    "phaseLevel": 3
   },
   "20002": {
     "WeaponId": 2002

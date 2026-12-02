@@ -53,7 +53,7 @@ public class ZeroUltimateSkillHitBox
             if (collider.CompareTag("Enemy"))
             {
                 ActorInfoBase enemy = collider.GetComponent<ActorInfoBase>();
-                enemy.AddTarget(actId, owner, false);
+                enemy.HitOnTarget(actId, owner, false);
             }
         }
     }

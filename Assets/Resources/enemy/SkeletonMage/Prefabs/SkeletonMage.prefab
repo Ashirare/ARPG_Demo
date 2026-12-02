@@ -1184,6 +1184,7 @@ GameObject:
   - component: {fileID: 6288109758160847264}
   - component: {fileID: 3334122410683862432}
   - component: {fileID: 3433234022248598834}
+  - component: {fileID: 1555990544376811823}
   m_Layer: 10
   m_Name: SkeletonMage
   m_TagString: Enemy
@@ -1199,8 +1200,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8316958290618587358}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.99, y: 0, z: -17.21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1220,7 +1221,7 @@ Animator:
   m_GameObject: {fileID: 8316958290618587358}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d0895484526b3234d83169952bb4f512, type: 2}
+  m_Controller: {fileID: 9100000, guid: 06aba1804d9e1744788747b019694029, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1303,6 +1304,36 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
+--- !u!114 &1555990544376811823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8316958290618587358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d4d2855bf1a95f439b8b1c669082424, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  actorInstanceId: 0
+  headPos: {fileID: 736102146001335593}
+  onTakeDamage:
+    m_PersistentCalls:
+      m_Calls: []
+  onAttack:
+    m_PersistentCalls:
+      m_Calls: []
+  onAttackLater:
+    m_PersistentCalls:
+      m_Calls: []
+  onDie:
+    m_PersistentCalls:
+      m_Calls: []
+  onTakeHitForce:
+    m_PersistentCalls:
+      m_Calls: []
+  navMeshAgent: {fileID: 0}
 --- !u!1 &8686507125634371108
 GameObject:
   m_ObjectHideFlags: 0

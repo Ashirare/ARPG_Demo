@@ -37,7 +37,7 @@ public enum KatanaRes
     DashAttack
 }
 
-public class KatanaInfo : ActorInfoBase
+public class KatanaInfo : CharacterBase
 {
     public Transform leftFoot;
     public Transform rightFoot;
@@ -46,7 +46,7 @@ public class KatanaInfo : ActorInfoBase
 
 
 
-    public override void AddTarget(uint actEnum, ActorInfoBase target, bool checkRepeat = true)
+    public override void HitOnTarget(uint actEnum, ActorInfoBase target, bool checkRepeat = true)
     {
         if (!checkRepeat)
         {
@@ -58,12 +58,8 @@ public class KatanaInfo : ActorInfoBase
             HitMgr.Instance.ActorAttack(actEnum, this, target);
         }
     }
-    public override void AddTarget(uint actEnum, HashSet<ActorInfoBase> target, bool checkRepeat = true)
-    {
 
-    }
-
-    public override void OnInit()
+    protected override void OnInit()
     {
 
     }
@@ -91,27 +87,27 @@ public class KatanaInfo : ActorInfoBase
     }
 
 
-    public override void Attack(uint actEnum, DamageInfo damageInfo, ActorInfoBase target)
+    protected override void Attack(uint actEnum, DamageInfo damageInfo, ActorInfoBase target)
     {
 
     }
 
-    public override void AttackLater(uint actEnum, DamageResult damageResult)
+    protected override void AttackLater(uint actEnum, DamageResult damageResult)
     {
 
     }
 
-    public override void TakeDamage(DamageResult damageResult)
+    protected override void TakeDamage(DamageResult damageResult)
     {
 
     }
 
-    public override void TakeHitForce(HitForceInfo hitInfo)
+    protected override void TakeHitForce(HitForceInfo hitInfo)
     {
 
     }
 
-    public override void Die(ActorInfoBase from)
+    protected override void Die(ActorInfoBase from)
     {
 
     }
@@ -335,9 +331,10 @@ public class KatanaInfo : ActorInfoBase
     protected override void CalculateDamageMultiplier()
     {
         ActorSpecialDataProxy asp = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_SPECIAL_DATA) as ActorSpecialDataProxy;
-        ActorSnapshotProxy actorSnapshotProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_SNAPSHOT_DATA) as ActorSnapshotProxy;
-        ActorInstanceProgressProxy aipp = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_INSTANCE_PROGRESS_DATA) as ActorInstanceProgressProxy;
-        ActorInstanceProgressModel aipm = aipp.GetActorInstanceProgress(this.actorInstanceId);
+        CharacterSnapshotProxy characterSnapshotProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.CHARACTER_SNAPSHOT_DATA) as CharacterSnapshotProxy;
+        CharacterInstanceProxy characterInstanceProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.CHARACTER_INSTANCE_DATA) as CharacterInstanceProxy;
+        CharacterInstanceModel characterInstance = characterInstanceProxy.GetCharacterInstance(this.actorInstanceId);
+        uint characterId = characterInstanceProxy.GetCharacterIdByInstanceId(this.actorInstanceId);
 
         foreach (ZeroActionId actionId in Enum.GetValues(typeof(ZeroActionId)))
         {
@@ -354,30 +351,30 @@ public class KatanaInfo : ActorInfoBase
                 case ZeroActionId.CombatSkill_01:
                 case ZeroActionId.CombatSkill_02:
                 case ZeroActionId.CombatSkill_03:
-                    skillLevel = aipm.SkillLevel;
+                    skillLevel = characterInstance.SkillLevel;
                     break;
                 case ZeroActionId.UltimateSkill_01:
                 case ZeroActionId.UltimateSkill_02:
-                    skillLevel = aipm.UltimateSkillLevel;
+                    skillLevel = characterInstance.UltimateSkillLevel;
                     break;
                 case ZeroActionId.GroundHeavyAttack:
                 case ZeroActionId.AirHeavyAttack_01:
                 case ZeroActionId.AirHeavyAttack_02:
                 case ZeroActionId.DashHeavyAttack:
-                    skillLevel = aipm.HeavyAttackLevel;
+                    skillLevel = characterInstance.HeavyAttackLevel;
                     break;
                 default:
-                    skillLevel = aipm.NormalAttackLevel;
+                    skillLevel = characterInstance.NormalAttackLevel;
                     break;
             }
 
-            float rate = asp.GetFloat(this.actorId, actKey)
-                         + skillLevel * asp.GetFloat(this.actorId, actKey + "Grow");
-            actorSnapshotProxy.SetActorActRate(this.actorInstanceId, actEnum, rate);
+            float rate = asp.GetFloat(characterId, actKey)
+                         + skillLevel * asp.GetFloat(characterId, actKey + "Grow");
+            characterSnapshotProxy.SetCharacterActRate(this.actorInstanceId, actEnum, rate);
         }
 
     }
-    
+
 
     private string GetActKey(uint actEnum)
     {
@@ -425,7 +422,7 @@ public class KatanaInfo : ActorInfoBase
                 return "UltimateSkill1_2Rate";
         }
 
-   
+
         return "";
     }
 }

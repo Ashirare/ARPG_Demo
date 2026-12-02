@@ -27,7 +27,7 @@ public class GreenKatana : WeaponBase
     private void OnTriggerEnter(Collider other)
     {
 
-        this.owner.AddTarget(curActEnum, other.GetComponent<ActorInfoBase>());
+        this.owner.HitOnTarget(curActEnum, other.GetComponent<ActorInfoBase>());
     }
 
     public override void Attack(uint actEnum, DamageInfo damageInfo, ActorInfoBase target)

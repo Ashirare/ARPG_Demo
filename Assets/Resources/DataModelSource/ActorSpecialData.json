@@ -200,5 +200,35 @@
       "Name": "ActorPhaseLevelValue5",
       "Value": "0.1"
     }
+  ],
+  "5001": [
+    {
+      "Name": "Skill1Rate",
+      "Value": "1.5"
+    },
+    {
+      "Name": "Attack1Rate",
+      "Value": "1"
+    }
+  ],
+  "5002": [
+    {
+      "Name": "Skill1Rate",
+      "Value": "1.5"
+    },
+    {
+      "Name": "Attack1Rate",
+      "Value": "1"
+    }
+  ],
+  "5003": [
+    {
+      "Name": "Skill1Rate",
+      "Value": "1.5"
+    },
+    {
+      "Name": "Attack1Rate",
+      "Value": "1"
+    }
   ]
 }
