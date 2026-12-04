@@ -12,7 +12,7 @@ public class KatanaAnimControll : AnimtorControllBase
 
     public void SetMoveSpeedDuration(float moveSpeed)
     {
-        animator.SetFloat(StringHashPool.MoveTypeId, moveSpeed, 0.3f, Time.deltaTime);
+        animator.SetFloat(StringHashPool.MoveTypeId, moveSpeed, 0.2f, Time.deltaTime);
     }
 
     public void SetMoveSpeed(float moveSpeed)

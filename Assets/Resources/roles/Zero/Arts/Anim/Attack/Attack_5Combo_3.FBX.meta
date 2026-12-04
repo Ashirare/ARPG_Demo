@@ -1047,7 +1047,7 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.30463576
+      - time: 0.4
         functionName: StartAttack
         data: 
         objectReferenceParameter: {instanceID: 0}

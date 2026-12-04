@@ -210,7 +210,7 @@ public class KatanaController : PlayerControllBase
             Collider[] enemys = Physics.OverlapSphere(
                 transform.position + Vector3.up,
                  attackAdsorptionRadius,
-                  LayerMgr.Instance.enemyLayer,
+                  LayerMgr.enemyLayer,
                   QueryTriggerInteraction.Collide
                   );
 

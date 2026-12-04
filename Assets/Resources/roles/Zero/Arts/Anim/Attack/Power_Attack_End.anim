@@ -362527,22 +362527,8 @@ AnimationClip:
     floatParameter: 0
     intParameter: 76289
     messageOptions: 0
-  - time: 0.96666664
-    functionName: EndAttack
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 76289
-    messageOptions: 0
   - time: 1.0166667
     functionName: StartAttack
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 76290
-    messageOptions: 0
-  - time: 1.3166667
-    functionName: EndAttack
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

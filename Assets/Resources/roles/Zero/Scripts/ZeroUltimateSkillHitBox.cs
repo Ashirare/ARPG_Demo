@@ -40,7 +40,7 @@ public class ZeroUltimateSkillHitBox
     public void OnceAttack()
     {
 
-        Collider[] colliders = Physics.OverlapSphere(startPos, radius, LayerMgr.Instance.enemyLayer);
+        Collider[] colliders = Physics.OverlapSphere(startPos, radius, LayerMgr.enemyLayer);
 
         for (int i = 0; i < colliders.Length; i++)
         {

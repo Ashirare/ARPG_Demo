@@ -188,151 +188,258 @@ public class KatanaInfo : CharacterBase
     {
         base.StartAct(actEnum);
 
-        if (IDCheck.Is_WeaponUse(actEnum))
-        {
-            this.weapon.EnterAttack(actEnum);
-        }
+
+        // if (IDCheck.Is_WeaponUse(actEnum))
+        // {
+        //     this.weapon.EnterAttack(actEnum);
+        // }
 
 
         switch (actEnum)
         {
+            case (uint)ZeroActionId.GroundNormalAttack_01:
+                StartGroundNormalAttack01(actEnum);
+                break;
+            case (uint)ZeroActionId.GroundNormalAttack_02:
+                StartGroundNormalAttack02(actEnum);
+                break;
             case (uint)ZeroActionId.GroundNormalAttack_03:
-                SphereCollider ga31HitBox = HitBoxMgr.Instance.GetSphereCollider(1f, rightFoot.position);
-                HitBoxMgr.Instance.LinearCastAttack(
-                    ga31HitBox.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 2,
-                    1f
-                ).StartAttack();
+                StartGroundNormalAttack03(actEnum);
                 break;
             case (uint)ZeroActionId.GroundNormalAttack_04_01:
-                SphereCollider ga32HitBox = HitBoxMgr.Instance.GetSphereCollider(1f, leftFoot.position);
-                HitBoxMgr.Instance.LinearCastAttack(
-                    ga32HitBox.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 2,
-                    1f
-                ).StartAttack();
+                StartGroundNormalAttack04_01(actEnum);
                 break;
             case (uint)ZeroActionId.GroundNormalAttack_04_02:
-                SphereCollider ga4HitBox = HitBoxMgr.Instance.GetSphereCollider(1f, rightFoot.position);
-                HitBoxMgr.Instance.LinearCastAttack(
-                    ga4HitBox.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 3,
-                    1f
-                ).StartAttack();
+                StartGroundNormalAttack04_02(actEnum);
+                break;
+            case (uint)ZeroActionId.GroundNormalAttack_05:
+                StartGroundNormalAttack05(actEnum);
+                break;
+            case (uint)ZeroActionId.AirNormalAttack_01:
+                StartAirNormalAttack01(actEnum);
+                break;
+            case (uint)ZeroActionId.AirNormalAttack_02:
+                StartAirNormalAttack02(actEnum);
+                break;
+            case (uint)ZeroActionId.AirNormalAttack_03:
+                StartAirNormalAttack03(actEnum);
+                break;
+            case (uint)ZeroActionId.AirNormalAttack_04:
+                StartAirNormalAttack04(actEnum);
                 break;
             case (uint)ZeroActionId.GroundHeavyAttack:
-                HitBoxMgr.Instance.SphereCheck(
-                    this,
-                     actEnum,
-                     this.transform.position + this.transform.forward,
-                      1.5f);
+                StartGroundHeavyAttack(actEnum);
                 break;
             case (uint)ZeroActionId.AirHeavyAttack_02:
-                HitBoxMgr.Instance.SphereCheck(
-                    this,
-                     actEnum,
-                     this.transform.position,
-                      2f);
+                StartAirHeavyAttack02(actEnum);
                 break;
             case (uint)ZeroActionId.DashAttack:
-                CapsuleCollider daHitBox = HitBoxMgr.Instance.GetCapsuleCollider(
-                    2f,
-                    0.5f,
-                    0,
-                    this.transform.position + this.transform.forward + this.transform.up,
-                    this.transform.rotation);
-                HitBoxMgr.Instance.LinearCastAttack(
-                    daHitBox.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 16,
-                    0.3f
-                ).StartAttack();
+                StartDashAttack(actEnum);
                 break;
             case (uint)ZeroActionId.DashHeavyAttack:
-                CapsuleCollider dsaHitBox = HitBoxMgr.Instance.GetCapsuleCollider(
-                        2f,
-                        1f,
-                        direction: 2,
-                        this.transform.position + this.transform.forward + this.transform.up,
-                        this.transform.rotation);
-                HitBoxMgr.Instance.LinearCastAttack(
-                    dsaHitBox.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 10,
-                    1f
-                ).StartAttack();
+                StartDashHeavyAttack(actEnum);
                 break;
             case (uint)ZeroActionId.CombatSkill_01:
-                SphereCollider skHitBox1 = HitBoxMgr.Instance.GetSphereCollider(
-                    1f,
-                    this.transform.position + this.transform.forward + this.transform.up
-                    );
-                HitBoxMgr.Instance.LinearCastAttack(
-                    skHitBox1.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 6,
-                    2f
-                ).StartAttack();
+                StartCombatSkill01(actEnum);
                 break;
             case (uint)ZeroActionId.CombatSkill_02:
-                SphereCollider skHitBox2 = HitBoxMgr.Instance.GetSphereCollider(
-                    1f,
-                    this.transform.position + this.transform.forward + this.transform.up
-                    );
-                HitBoxMgr.Instance.LinearCastAttack(
-                    skHitBox2.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 6,
-                    2f
-                ).StartAttack();
+                StartCombatSkill02(actEnum);
                 break;
             case (uint)ZeroActionId.CombatSkill_03:
-                SphereCollider skHitBox3 = HitBoxMgr.Instance.GetSphereCollider(
-                    1f,
-                    this.transform.position + this.transform.forward + this.transform.up
-                    );
-                HitBoxMgr.Instance.LinearCastAttack(
-                    skHitBox3.gameObject,
-                    this,
-                    actEnum,
-                    transform.forward * 10,
-                    2f
-                ).StartAttack();
+                StartCombatSkill03(actEnum);
                 break;
             case (uint)ZeroActionId.UltimateSkill_01:
-                HitBoxMgr.Instance.SphereCheck(
-                this,
-                    actEnum,
-                    this.transform.position,
-                    4f,
-                    false);
+                StartUltimateSkill01(actEnum);
                 break;
             case (uint)ZeroActionId.UltimateSkill_02:
-                HitBoxMgr.Instance.SphereCheck(
-                    this,
-                     actEnum,
-                     this.transform.position,
-                      5f);
+                StartUltimateSkill02(actEnum);
                 break;
         }
 
     }
 
+    private void StartGroundNormalAttack01(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(
+            this,
+            actEnum,
+            1f,
+            transform.position + transform.up + transform.right * 2f + transform.forward);
+        HitBoxMgr.Instance.RotatingCastAttack(
+            hitBox.gameObject,
+            transform,
+            transform.up,
+            RotatingCastObj.RotationDirection.Negative,
+            duration: 0.2f,
+            angularSpeed: 720f).StartAttack();
+    }
+
+    private void StartGroundNormalAttack02(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(
+            this,
+            actEnum,
+            1f,
+            transform.position + transform.up + transform.right * -2f + transform.forward);
+        HitBoxMgr.Instance.RotatingCastAttack(
+            hitBox.gameObject,
+            transform,
+            Vector3.up,
+            RotatingCastObj.RotationDirection.Positive,
+            duration: 0.2f,
+            angularSpeed: 720f).StartAttack();
+    }
+
+    private void StartGroundNormalAttack03(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(this, actEnum, 1f, rightFoot.position);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 2f, 1f).StartAttack();
+    }
+
+    private void StartGroundNormalAttack04_01(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(this, actEnum, 0.5f, leftFoot.position);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 2f, 1f).StartAttack();
+    }
+
+    private void StartGroundNormalAttack04_02(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(this, actEnum, 1f, rightFoot.position);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 3f, 1f).StartAttack();
+    }
+
+    private void StartGroundNormalAttack05(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(
+            this,
+            actEnum,
+            1.5f,
+            transform.position + transform.up + transform.right * -2f + transform.forward);
+        HitBoxMgr.Instance.RotatingCastAttack(
+            hitBox.gameObject,
+            transform,
+            Vector3.up,
+            RotatingCastObj.RotationDirection.Positive,
+            duration: 0.2f,
+            angularSpeed: 720f).StartAttack();
+    }
+
+    private void StartAirNormalAttack01(uint actEnum)
+    {
+        Vector3 startPosition = transform.position + transform.forward - transform.up;
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(this, actEnum, 1f, startPosition);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.up * 4f, 0.5f).StartAttack();
+    }
+
+    private void StartAirNormalAttack02(uint actEnum)
+    {
+        Vector3 startPosition = transform.position + transform.forward - transform.up;
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(this, actEnum, 1f, startPosition);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.up * 4f, 0.5f).StartAttack();
+    }
+
+    private void StartAirNormalAttack03(uint actEnum)
+    {
+        Vector3 startPosition = transform.position + transform.forward - transform.up;
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(this, actEnum, 1f, startPosition);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.up * 4f, 0.5f).StartAttack();
+    }
+
+    private void StartAirNormalAttack04(uint actEnum)
+    {
+        Vector3 startPosition = headPos.position + transform.forward + transform.up;
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(this, actEnum, 1f, startPosition);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.up * -4f, 0.5f).StartAttack();
+    }
+
+    private void StartGroundHeavyAttack(uint actEnum)
+    {
+        HitBoxMgr.Instance.SphereCheck(this, actEnum, transform.position + transform.forward, 1.5f);
+    }
+
+    private void StartAirHeavyAttack02(uint actEnum)
+    {
+        HitBoxMgr.Instance.SphereCheck(this, actEnum, transform.position, 2f);
+    }
+
+    private void StartDashAttack(uint actEnum)
+    {
+        CapsuleCollider hitBox = HitBoxMgr.Instance.GetCapsuleCollider(
+            this,
+            actEnum,
+            2f,
+            0.5f,
+            0,
+            transform.position + transform.forward + transform.up,
+            transform.rotation);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 16f, 0.3f).StartAttack();
+    }
+
+    private void StartDashHeavyAttack(uint actEnum)
+    {
+        CapsuleCollider hitBox = HitBoxMgr.Instance.GetCapsuleCollider(
+            this,
+            actEnum,
+            2f,
+            1f,
+            2,
+            transform.position + transform.forward + transform.up,
+            transform.rotation);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 10f, 1f).StartAttack();
+    }
+
+    private void StartCombatSkill01(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(
+            this,
+            actEnum,
+            1f,
+            transform.position + transform.forward + transform.up);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 6f, 2f).StartAttack();
+    }
+
+    private void StartCombatSkill02(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(
+            this,
+            actEnum,
+            1f,
+            transform.position + transform.forward + transform.up);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 6f, 2f).StartAttack();
+    }
+
+    private void StartCombatSkill03(uint actEnum)
+    {
+        SphereCollider hitBox = HitBoxMgr.Instance.GetSphereCollider(
+            this,
+            actEnum,
+            1.5f,
+            transform.position + transform.forward + transform.up);
+        HitBoxMgr.Instance.LinearCastAttack(hitBox.gameObject, transform.forward * 10f, 2f).StartAttack();
+    }
+
+    private void StartUltimateSkill01(uint actEnum)
+    {
+        HitBoxMgr.Instance.SphereCheck(this, actEnum, transform.position, 4f, false);
+    }
+
+    private void StartUltimateSkill02(uint actEnum)
+    {
+        HitBoxMgr.Instance.SphereCheck(this, actEnum, transform.position, 5f);
+    }
+
+    public override void EndAct(uint actEnum)
+    {
+
+        base.EndAct(actEnum);
+
+    }
+
     protected override void CalculateDamageMultiplier()
     {
-        ActorSpecialDataProxy asp = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_SPECIAL_DATA) as ActorSpecialDataProxy;
-        CharacterSnapshotProxy characterSnapshotProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.CHARACTER_SNAPSHOT_DATA) as CharacterSnapshotProxy;
-        CharacterInstanceProxy characterInstanceProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.CHARACTER_INSTANCE_DATA) as CharacterInstanceProxy;
+        ActorSpecialDataProxy asp = GameFacde.Instance.RetrieveProxy(DataModelNames.ACTOR_SPECIAL_PROXY) as ActorSpecialDataProxy;
+        CharacterSnapshotProxy characterSnapshotProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.CHARACTER_SNAPSHOT_PROXY) as CharacterSnapshotProxy;
+        CharacterInstanceProxy characterInstanceProxy = GameFacde.Instance.RetrieveProxy(DataModelNames.CHARACTER_INSTANCE_PROXY) as CharacterInstanceProxy;
         CharacterInstanceModel characterInstance = characterInstanceProxy.GetCharacterInstance(this.actorInstanceId);
         uint characterId = characterInstanceProxy.GetCharacterIdByInstanceId(this.actorInstanceId);
 

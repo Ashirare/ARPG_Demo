@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3518764195595217602}
   - component: {fileID: 990654462981962324}
-  - component: {fileID: 5237093255456939775}
+  - component: {fileID: 7508366985496866565}
   m_Layer: 9
   m_Name: SphereCollider
   m_TagString: Untagged
@@ -55,7 +55,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.8
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5237093255456939775
+--- !u!114 &7508366985496866565
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -64,13 +64,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3532894106116135844}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84dc581c5dedb1546b980521025d4ffe, type: 3}
+  m_Script: {fileID: 11500000, guid: b095c7d70fef1bd47a8ea54dc192a0cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actEnum: 0
+  actId: 0
   owner: {fileID: 0}
-  direction: {x: 0, y: 0, z: 1}
-  duration: 1
 --- !u!1 &6839912918067044241
 GameObject:
   m_ObjectHideFlags: 0
@@ -88,7 +86,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6783261686432792452
 Transform:
   m_ObjectHideFlags: 0

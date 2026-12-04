@@ -21,6 +21,7 @@ public class GreenKatana : WeaponBase
 
     public override void ExitAttack(uint actEnum)
     {
+
         wpCollider.enabled = false;
     }
 

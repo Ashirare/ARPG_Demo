@@ -1054,13 +1054,6 @@ ModelImporter:
         floatParameter: 0
         intParameter: 18945
         messageOptions: 0
-      - time: 0.26666668
-        functionName: EndAttack
-        data: 
-        objectReferenceParameter: {instanceID: 0}
-        floatParameter: 0
-        intParameter: 18945
-        messageOptions: 0
       transformMask:
       - path: 
         weight: 1

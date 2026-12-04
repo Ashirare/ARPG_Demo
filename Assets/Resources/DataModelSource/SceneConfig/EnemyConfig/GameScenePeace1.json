@@ -1,21 +1,19 @@
 [
   {
     "groupId": 1001,
-    "triggerKeys": [
-      "OnSceneStart"
-    ],
+    "triggerKeys": ["OnSceneStart"],
     "restTriggerCount": 5,
     "enemies": [
       {
-        "enemyId": 5003,
-        "pointIds": [1001, 1004],
-        "level": 5        
+        "actorId": 5003,
+        "pointIds": [1001, 1001, 1004, 1004],
+
+        "level": 5
       },
       {
-        "enemyId": 5002,
-        "pointIds": [1003, 1002],
+        "actorId": 5002,
+        "pointIds": [1003, 1003, 1002, 1002],
         "level": 5
-
       }
     ]
   },
@@ -29,15 +27,14 @@
     "restTriggerCount": 5,
     "enemies": [
       {
-        "enemyId": 5003,
+        "actorId": 5003,
         "pointIds": [1001, 1004],
-        "level": 5        
+        "level": 5
       },
       {
-        "enemyId": 5002,
+        "actorId": 5002,
         "pointIds": [1003, 1002],
         "level": 5
-
       }
     ]
   }
